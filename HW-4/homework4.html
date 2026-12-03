@@ -1,0 +1,691 @@
+<!--
+  Program name: homework4.html
+  Author: Safik
+  Date created: 09/19/2026
+  Date last edited: 11/30/2026
+  Version: 4.2
+  Description: Patient Registration Form - HW4
+  Note: HW4 updates include:
+        - Moved state dropdown options into states.html for Fetch API.
+        - Added an iFrame for patient information and resources.
+        - Added sticky header and fixed footer for content protection.
+        - Added personalized welcome messages using cookies.
+        - Added Remember Me and new user checkboxes.
+        - Connected remember.js for Cookie and Local Storage functionality.
+-->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Patient Registration - AuraMed Health System</title>
+    <!-- Connects our external stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- TOP HEADER / NAVIGATION BAR -->
+    <header class="site-header">
+      <div class="header-left">
+        <img src="images/main-logo.svg" alt="AuraMed Logo" class="brand-logo" />
+        <span class="company-name">AuraMed Health System</span>
+      </div>
+
+      <div class="header-right">
+        <div>Today is: <span id="current-date"></span></div>
+
+        <!-- HW4: Personalized welcome message -->
+        <p id="welcomeMessage">Welcome New User!</p>
+
+        <!-- Dynamic returning user confirmation -->
+        <div id="returningUser" class="hidden">
+          <div>
+            <button type="button" id="confirmUserBtn" class="contact-btn">
+              Yes, that's me
+            </button>
+          </div>
+
+          <label>
+            <input type="checkbox" id="newUser" />
+            <span id="newUserText"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT: PATIENT REGISTRATION FORM -->
+    <main class="site-main">
+      <div class="form-container">
+        <h1>New Patient Account Registration</h1>
+        <p class="form-instructions">
+          Please fill out the information below to set up your patient account
+          before your visit.
+          <br />
+          <small>
+            This website is a fictional project. Please use fictional patient
+            information only.
+          </small>
+        </p>
+
+        <!-- PATIENT INFORMATION & RESOURCES IFRAME -->
+        <iframe
+          src="patient-info.html"
+          title="Patient Information and Resources"
+          class="patient-form"
+          height="185"
+          style="width: 100%; margin-bottom: 24px"
+        ></iframe>
+
+        <!-- Redirect to thankyou page on submit -->
+        <form
+          action="thankYou.html"
+          method="post"
+          class="patient-form"
+          id="patientForm"
+          autocomplete="off"
+          novalidate
+        >
+          <!-- SECTION 1: PERSONAL IDENTIFICATION -->
+          <fieldset class="form-section">
+            <legend class="section-title">1. Personal Identification</legend>
+
+            <table class="form-table">
+              <tr>
+                <td>
+                  <label for="firstName">Full Name:</label>
+                  <div class="name-inputs-wrapper">
+                    <input
+                      type="text"
+                      id="firstName"
+                      name="firstName"
+                      maxlength="30"
+                      title="Enter 1-30 characters using only letters, apostrophes, and dashes."
+                      placeholder="First Name"
+                      required
+                    />
+                    <input
+                      type="text"
+                      id="middleInitial"
+                      name="middleInitial"
+                      maxlength="1"
+                      title="Enter a single letter for your middle initial (optional)."
+                      placeholder="M.I."
+                    />
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      maxlength="30"
+                      title="Enter 1-30 characters using only letters, apostrophes, and dashes."
+                      placeholder="Last Name"
+                      required
+                    />
+                  </div>
+                  <span class="error-msg" id="nameError"></span>
+                </td>
+              </tr>
+
+              <!-- HW4: Remember Me checkbox -->
+              <tr>
+                <td>
+                  <div class="checkbox-group">
+                    <label for="rememberMe">
+                      <input
+                        type="checkbox"
+                        id="rememberMe"
+                        title="Remember non-secure form information for 48 hours."
+                        checked
+                      />
+                      Remember Me
+                    </label>
+                  </div>
+                  <small>
+                    Remember my name and non-secure registration information on
+                    this browser for 48 hours.
+                  </small>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="dateOfBirth">Date of Birth:</label>
+                  <input
+                    type="date"
+                    id="dateOfBirth"
+                    name="dateOfBirth"
+                    title="Select or enter your date of birth in mm/dd/yyyy format (must be within last 120 years, no future dates)."
+                    required
+                  />
+                  <span class="error-msg" id="dobError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="socialSecurityNumber"
+                    >Social Security Number:</label
+                  >
+                  <input
+                    type="password"
+                    id="socialSecurityNumber"
+                    name="socialSecurityNumber"
+                    maxlength="11"
+                    title="Enter a valid 9-digit SSN (000-00-0000)."
+                    placeholder="000-00-0000"
+                    required
+                  />
+                  <span class="error-msg" id="ssnError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="label-text">Gender:</span>
+                  <div class="radio-options">
+                    <label
+                      ><input
+                        type="radio"
+                        name="gender"
+                        value="Male"
+                        title="Select Male as your gender."
+                        required
+                      />
+                      Male</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="gender"
+                        value="Female"
+                        title="Select Female as your gender."
+                      />
+                      Female</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="gender"
+                        value="Other"
+                        title="Select Other as your gender."
+                      />
+                      Other</label
+                    >
+                  </div>
+                  <span class="error-msg" id="genderError"></span>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <!-- SECTION 2: ADDRESS & CONTACT DETAILS -->
+          <fieldset class="form-section">
+            <legend class="section-title">2. Address & Contact Details</legend>
+
+            <table class="form-table">
+              <tr>
+                <td>
+                  <label for="addressLine1">Address Line 1:</label>
+                  <input
+                    type="text"
+                    id="addressLine1"
+                    name="addressLine1"
+                    maxlength="30"
+                    title="Enter street address between 2 and 30 characters."
+                    placeholder="Street Address"
+                    required
+                  />
+                  <span class="error-msg" id="address1Error"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="addressLine2">Address Line 2:</label>
+                  <input
+                    type="text"
+                    id="addressLine2"
+                    name="addressLine2"
+                    maxlength="30"
+                    title="Enter apartment, suite, or unit number up to 30 characters (optional)."
+                    placeholder="Apt, Suite, Unit (Optional)"
+                  />
+                  <span class="error-msg" id="address2Error"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="city">City, State, Zip:</label>
+                  <div class="location-inputs-wrapper">
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      maxlength="30"
+                      title="Enter city name using only letters, spaces, or hyphens (2-30 characters)."
+                      placeholder="City"
+                      required
+                    />
+
+                    <!-- State dropdown options loaded from states.html using Fetch API -->
+                    <select
+                      id="state"
+                      name="state"
+                      title="Please select your state from the dropdown list."
+                      required
+                    >
+                      <option value="">Loading states...</option>
+                    </select>
+
+                    <input
+                      type="text"
+                      id="zipCode"
+                      name="zipCode"
+                      maxlength="5"
+                      title="Enter a 5-digit ZIP code."
+                      placeholder="Zip Code"
+                      required
+                    />
+                  </div>
+                  <span class="error-msg" id="locationError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="email">Email Address:</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    maxlength="50"
+                    title="Enter a valid email address in format name@domain.tld (max 50 characters, forced to lowercase)."
+                    placeholder="name@example.com"
+                    required
+                  />
+                  <span class="error-msg" id="emailError"></span>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <!-- SECTION 3: HEALTH ASSESSMENT & HISTORY -->
+          <fieldset class="form-section">
+            <legend class="section-title">
+              3. Health Assessment & History
+            </legend>
+
+            <table class="form-table">
+              <tr>
+                <td>
+                  <label
+                    >Family Medical History:<br /><small
+                      >(Check all that apply)</small
+                    ></label
+                  >
+                  <div class="checkbox-group">
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="familyHistory"
+                        value="Hypertension"
+                        title="Check if family has a history of Hypertension."
+                      />
+                      Hypertension (High Blood Pressure)</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="familyHistory"
+                        value="Diabetes"
+                        title="Check if family has a history of Type 2 Diabetes."
+                      />
+                      Type 2 Diabetes Mellitus</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="familyHistory"
+                        value="HeartDisease"
+                        title="Check if family has a history of Heart Disease or Stroke."
+                      />
+                      Heart Disease / Stroke</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="familyHistory"
+                        value="Asthma"
+                        title="Check if family has a history of Asthma or Lung Conditions."
+                      />
+                      Asthma / Chronic Lung Conditions</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="familyHistory"
+                        value="Cancer"
+                        title="Check if family has a history of Malignancies or Cancer."
+                      />
+                      History of Malignancies / Cancer</label
+                    >
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label
+                    >Surgical History:<br /><small
+                      >(Check all that apply)</small
+                    ></label
+                  >
+                  <div class="checkbox-group">
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="surgicalHistory"
+                        value="Appendectomy"
+                        title="Check if you have had an Appendectomy."
+                      />
+                      Appendectomy</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="surgicalHistory"
+                        value="Tonsillectomy"
+                        title="Check if you have had a Tonsillectomy."
+                      />
+                      Tonsillectomy</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="surgicalHistory"
+                        value="Orthopedic"
+                        title="Check if you have had Joint Replacement or Orthopedic Surgery."
+                      />
+                      Joint Replacement / Orthopedic Surgery</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="surgicalHistory"
+                        value="Gallbladder"
+                        title="Check if you have had Gallbladder Removal."
+                      />
+                      Gallbladder Removal</label
+                    >
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="surgicalHistory"
+                        value="Hernia"
+                        title="Check if you have had a Hernia Repair."
+                      />
+                      Hernia Repair</label
+                    >
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="label-text">Do you have health insurance?</span>
+                  <div class="radio-options">
+                    <label
+                      ><input
+                        type="radio"
+                        name="hasInsurance"
+                        value="Yes"
+                        title="Select Yes if you currently have health insurance."
+                        required
+                      />
+                      Yes</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="hasInsurance"
+                        value="No"
+                        title="Select No if you do not have health insurance."
+                      />
+                      No</label
+                    >
+                  </div>
+                  <span class="error-msg" id="insuranceError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="label-text">Tobacco / Nicotine Use:</span>
+                  <div class="radio-options">
+                    <label
+                      ><input
+                        type="radio"
+                        name="tobaccoUse"
+                        value="Never"
+                        title="Select Never Used for tobacco/nicotine."
+                        required
+                      />
+                      Never Used</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="tobaccoUse"
+                        value="Former"
+                        title="Select Former User for tobacco/nicotine."
+                      />
+                      Former User</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="tobaccoUse"
+                        value="Current"
+                        title="Select Current User for tobacco/nicotine."
+                      />
+                      Current User</label
+                    >
+                  </div>
+                  <span class="error-msg" id="tobaccoError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <span class="label-text">Alcohol Consumption:</span>
+                  <div class="radio-options">
+                    <label
+                      ><input
+                        type="radio"
+                        name="alcoholUse"
+                        value="None"
+                        title="Select Non-Drinker for alcohol consumption."
+                        required
+                      />
+                      Non-Drinker</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="alcoholUse"
+                        value="Occasional"
+                        title="Select Occasional for alcohol consumption."
+                      />
+                      Occasional</label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="alcoholUse"
+                        value="Regular"
+                        title="Select Regular for alcohol consumption."
+                      />
+                      Regular</label
+                    >
+                  </div>
+                  <span class="error-msg" id="alcoholError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="activityLevel">Daily Activity Level:</label>
+                  <div class="range-slider-wrapper">
+                    <span>1 (Sedentary)</span>
+                    <input
+                      type="range"
+                      id="activityLevel"
+                      name="activityLevel"
+                      min="1"
+                      max="10"
+                      value="5"
+                      title="Slide to rate your daily physical activity level from 1 (Sedentary) to 10 (Extremely Active)."
+                    />
+                    <span>10 (Extremely Active)</span>
+                    <strong class="range-display" id="rangeValue">5</strong>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="symptoms">Current Symptoms / Notes:</label>
+                  <textarea
+                    id="symptoms"
+                    name="symptoms"
+                    rows="4"
+                    maxlength="500"
+                    title="Enter any medical symptoms or personal notes (up to 500 characters)."
+                    placeholder="Please describe any current symptoms or medical notes..."
+                  ></textarea>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <!-- SECTION 4: PATIENT PORTAL CREDENTIALS -->
+          <fieldset class="form-section">
+            <legend class="section-title">4. Patient Portal Credentials</legend>
+
+            <table class="form-table">
+              <tr>
+                <td>
+                  <label for="username">Desired User ID:</label>
+                  <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    maxlength="20"
+                    title="Enter 5 to 20 characters (letters, numbers, dash, underscore; cannot start with a number)."
+                    placeholder="5-20 characters"
+                    required
+                  />
+                  <span class="error-msg" id="usernameError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="password">Password:</label>
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    minlength="8"
+                    title="Password must be at least 8 characters, containing at least 1 uppercase, 1 lowercase, and 1 digit. Cannot equal username."
+                    placeholder="Must be at least 8 characters"
+                    required
+                  />
+                  <span class="error-msg" id="passwordError"></span>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <label for="confirmPassword">Re-enter Password:</label>
+                  <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    minlength="8"
+                    title="Re-enter your password to confirm match."
+                    placeholder="Must match above password"
+                    required
+                  />
+                  <span class="error-msg" id="confirmPasswordError"></span>
+                </td>
+              </tr>
+            </table>
+          </fieldset>
+
+          <!-- FORM BUTTONS -->
+          <div class="form-actions">
+            <button type="button" id="reviewBtn" class="btn btn-secondary">
+              Review Registration
+            </button>
+            <button type="button" id="validateBtn" class="btn btn-primary">
+              Validate Form
+            </button>
+            <button type="reset" class="btn btn-secondary">Reset Form</button>
+            <!-- Submit button starts disabled/hidden until validation passes -->
+            <button type="submit" id="submitBtn" class="btn btn-primary hidden">
+              Submit Registration
+            </button>
+          </div>
+        </form>
+
+        <!-- DYNAMIC REVIEW DISPLAY AREA -->
+        <div id="reviewArea" class="review-container hidden">
+          <h2 class="review-title">Registration Review</h2>
+          <div id="reviewContent"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <p><strong>AuraMed Health System</strong></p>
+        <p>PO BOX 18881, Austin, TX 78723</p>
+      </div>
+
+      <div class="footer-center">
+        <a href="mailto:contact@auramed.com" class="contact-btn">CONTACT US</a>
+        <div class="footer-links">
+          <a href="https://www.austinregionalclinic.com/about">About Us</a>
+          <span>&bull;</span>
+          <a href="https://www.austinregionalclinic.com/about/history"
+            >History</a
+          >
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-text">Follow us on</span>
+        <a href="https://www.facebook.com/AustinRegionalClinic/">
+          <img src="images/fb-logo.webp" alt="Facebook" class="social-logo" />
+        </a>
+        <a href="https://www.instagram.com/softcatmemes/?hl=en">
+          <img
+            src="images/insta-logo.webp"
+            alt="Instagram"
+            class="social-logo"
+          />
+        </a>
+        <a href="https://www.youtube.com/watch?v=bCmwCkNY85g">
+          <img src="images/yt-logo.webp" alt="YouTube" class="social-logo" />
+        </a>
+      </div>
+    </footer>
+
+    <!-- EXTERNAL JAVASCRIPT LINKS -->
+    <script src="script.js" defer></script>
+    <script src="remember.js" defer></script>
+  </body>
+</html>
